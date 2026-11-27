@@ -65,9 +65,19 @@ godot --headless --path . --export-release "Web"
 - Windows EXE and Web HTML exported successfully
 - Real 3D gameplay screenshots captured
 
-### APK note
+### Android build
 
-Android export is **not included**: this machine's Godot Android validator rejects the toolchain even for an empty minimal project (`Cannot export project with preset "Android" due to configuration errors`), despite JDK 17 and Android SDK 34/35 being installed. The project includes a valid Android export preset so it can be built on a correctly configured machine.
+A signed APK is attached to the release: `MaharajAbsurdBureaucracy_signed.apk` (signature v2/v3 verified).
+
+The machine's Godot Android validator rejects direct export (`Cannot export project with preset "Android" due to configuration errors`) even for an empty project. The APK was therefore assembled using the same fallback pipeline as the earlier IGI builds:
+
+```powershell
+godot --headless --path . --export-pack "Windows Desktop" build/game.pck
+python tools/assemble_apk.py
+powershell tools/sign_apk.ps1
+```
+
+`assemble_apk.py` places the PCK into the official Godot 4.6 `android_release.apk` template; `sign_apk.ps1` zip-aligns and signs it with JDK 17 and Android build-tools. A standard Android export preset is also included for correctly configured machines.
 
 ## Credits
 

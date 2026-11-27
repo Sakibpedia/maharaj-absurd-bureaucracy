@@ -7,7 +7,7 @@ A 3D Godot 4.6 comedy management game built from the joke logic of the recorded 
 ## Included builds
 - Windows: `MaharajAbsurdBureaucracy.exe` (105 MB)
 - Web: `web-build.zip` (extract and serve `index.html`)
-- Android: not built on this machine — Godot's Android validator rejects the toolchain even for an empty project despite JDK 17 + SDK 34/35 being installed. A valid Android export preset is included.
+- Android: `MaharajAbsurdBureaucracy_signed.apk` — assembled from the official Godot 4.6 release template + game PCK, zip-aligned and signed (v2/v3 verified). Direct Android export is blocked by a machine-level Godot validator error, so the earlier IGI fallback pipeline was reused.
 
 ## Verification
 - `[CITY3D] PASS`
