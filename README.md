@@ -10,8 +10,10 @@ Made in **Godot 4.6** with **Blender 5.3** low-poly models.
 
 ## Play
 
+- **CrazyGames:** https://developer.crazygames.com/games/c86b9245-2359-4a55-8d84-520446a25a65 (Game ID **188739**, submitted 28 Nov 2026, awaiting review)
+- **Browser hosted build:** https://sakibpedia.github.io/maharaj-absurd-bureaucracy/
 - **Windows:** download `MaharajAbsurdBureaucracy.exe` from the [Releases page](https://github.com/Sakibpedia/maharaj-absurd-bureaucracy/releases) and double-click.
-- **Browser:** download `web-build.zip`, extract, and serve `index.html` with any static web server (WebGL/WebAssembly required).
+- **Browser file:** download `web-build.zip`, extract, and serve `index.html` with any static web server (WebGL/WebAssembly required).
 
 ## The 15 decrees
 
