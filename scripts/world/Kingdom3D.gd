@@ -26,7 +26,7 @@ func _ready() -> void:
 	hud.kingdom = self
 	add_child(hud)
 	running = true
-	hud.notify("ডিক্রি: %s" % str(data.get("name", "")))
+	hud.notify("Decree: %s - Follow the highlighted objective and press E" % str(data.get("name", "")))
 
 
 func _model(name: String, pos: Vector3, scale: float = 1.0) -> Node3D:
@@ -66,29 +66,29 @@ func _build_world() -> void:
 	add_child(env)
 
 	_model("palace", Vector3(0, 0, -16), 1.6)
-	_add_interactable("desk", "desk", "সংবিধানের মেজ", Vector3(-8, 0, -7))
-	_add_interactable("flag", "flag", "রাজকীয় পতাকা", Vector3(8, 0, -7))
-	_add_interactable("highway", "highway", "নতুন হাইওয়ে", Vector3(0, 0, 10), 1.4)
-	_add_interactable("arrow", "arrow", "উড়ন্ত তীর", Vector3(12, 0, 4), 2.0)
+	_add_interactable("desk", "desk", "Constitution desk", Vector3(-8, 0, -7))
+	_add_interactable("flag", "flag", "Royal flag", Vector3(8, 0, -7))
+	_add_interactable("highway", "highway", "New highway", Vector3(0, 0, 10), 1.4)
+	_add_interactable("arrow", "arrow", "Flying arrow", Vector3(12, 0, 4), 2.0)
 	for i in 8:
 		var x: float = -18.0 + float(i % 4) * 12.0
 		var z: float = -2.0 + float(i / 4) * 14.0
 		_model("house", Vector3(x, 0, z), 1.2)
 	for i in 10:
 		var p := Vector3(-20.0 + float(i % 5) * 10.0, 0, -4.0 + float(i / 5) * 16.0)
-		_add_interactable("citizen", "citizen", "নাগরিক", p, 1.0)
+		_add_interactable("citizen", "citizen", "Citizen", p, 1.0)
 	for i in 3:
 		var p := Vector3(-12.0 + float(i) * 10.0, 0, 2.0)
-		_add_interactable("tax_collector", "tax_collector", "কর সংগ্রাহক", p, 1.0)
-	_add_interactable("comedian", "comedian", "কমেডিয়ান", Vector3(-6, 0, 12))
-	_add_interactable("bhabhi", "bhabhi", "ভাভি", Vector3(6, 0, 12))
-	_add_interactable("king", "advisor", "উপদেষ্টা", Vector3(-4, 0, -14))
-	_add_interactable("king", "enemy_king", "শত্রু রাজা", Vector3(18, 0, -12))
-	_add_interactable("king", "archer", "তীরন্দাজ", Vector3(14, 0, 6))
-	_add_interactable("desk", "palace", "রাজকীয় হিসাব", Vector3(0, 0, -12))
+		_add_interactable("tax_collector", "tax_collector", "Tax collector", p, 1.0)
+	_add_interactable("comedian", "comedian", "Comedian", Vector3(-6, 0, 12))
+	_add_interactable("bhabhi", "bhabhi", "Bhabhi", Vector3(6, 0, 12))
+	_add_interactable("king", "advisor", "Advisor", Vector3(-4, 0, -14))
+	_add_interactable("king", "enemy_king", "Enemy king", Vector3(18, 0, -12))
+	_add_interactable("king", "archer", "Archer", Vector3(14, 0, 6))
+	_add_interactable("desk", "palace", "Royal audit", Vector3(0, 0, -12))
 	for i in 6:
 		var p := Vector3(-10.0 + float(i) * 4.0, 0, 6.0)
-		_add_interactable("flag", "coin", "৳", p, 0.5)
+		_add_interactable("flag", "coin", "Coin", p, 0.5)
 
 
 func _build_player() -> void:
@@ -179,7 +179,7 @@ func _interact() -> void:
 	else:
 		score += 5
 		Game.add_xp(5)
-		hud.notify("মহারাজের ইচ্ছা: %s" % prompt)
+		hud.notify("The Maharaj declares: %s" % prompt)
 
 
 func _advance() -> void:
@@ -193,7 +193,7 @@ func _advance() -> void:
 		if obj_index >= objectives.size():
 			_finish()
 		else:
-			hud.notify("ডিক্রি পূর্ণ — পরবর্তী লক্ষ্য")
+			hud.notify("Objective complete - next target")
 
 
 func force_action(tag: String) -> bool:

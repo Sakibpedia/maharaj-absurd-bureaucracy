@@ -23,8 +23,6 @@ window/stretch/mode="canvas_items"
 
 [gui]
 
-theme/custom_font="res://assets/fonts/NotoSansBengali-Regular.ttf"
-
 [rendering]
 
 renderer/rendering_method="forward_plus"

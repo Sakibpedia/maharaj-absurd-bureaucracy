@@ -16,6 +16,50 @@ const NAMES_BN := [
 	"ভাভি সেনাপতি", "উড়ন্ত তীর", "মাছের চোখে তীর", "শত্রু রাজা", "চূড়ান্ত হিসাব"
 ]
 
+const NAMES_EN := [
+	"Name the new country", "Count 200 citizens", "Split by religion", "Ban stand-up comedians",
+	"Write the constitution", "90% tax", "Buy the highway", "Hire tax collectors",
+	"Tax the husbands", "Stop inflation", "Bhabhi as commander", "Flying arrow rule",
+	"Fish-eye archery", "Enemy king", "Final audit"
+]
+
+const TRANS := {
+	"দুই নাগরিকের কাছে নতুন দেশের নাম শুনুন": "Ask two citizens to name the new country",
+	"মহারাজের উপদেষ্টার সাথে পরামর্শ করুন": "Consult the Maharaj's advisor",
+	"নাগরিক গণনা করুন": "Count the citizens",
+	"গণনা ফি সংগ্রহ করুন": "Collect the counting fee",
+	"দুই ধর্মের নাগরিকের কথা শুনুন": "Listen to citizens of two religions",
+	"নতুন পতাকা উত্তোলন করুন": "Raise the new flag",
+	"কমেডিয়ানের কৌতুক শুনুন": "Listen to the comedian's joke",
+	"কমেডিয়ান নিষিদ্ধ ঘোষণা করুন": "Declare comedians banned",
+	"সংবিধানে তিনটি আইন লিখুন": "Write three laws in the constitution",
+	"মন্ত্রীর অনুমোদন নিন": "Get the minister's approval",
+	"৯০% কর লিখুন": "Write the 90% tax law",
+	"কর সংগ্রহ করুন": "Collect taxes",
+	"হাইওয়ে কেনুন": "Buy the highway",
+	"টোল সংগ্রহ করুন": "Collect tolls",
+	"দুই কর সংগ্রাহক নিয়োগ করুন": "Hire two tax collectors",
+	"কর্মচারীদের দায়িত্ব লিখুন": "Write the staff duties",
+	"স্বামীদের কাছ থেকে কর আদায় করুন": "Collect tax from the husbands",
+	"সংগৃহীত কর তুলুন": "Pick up the collected tax",
+	"দাম বৃদ্ধির অভিযোগ শুনুন": "Hear complaints about rising prices",
+	"মুদ্রাস্ফীতি নিয়ন্ত্রণ আইন লিখুন": "Write an inflation control law",
+	"ভাভিকে সেনাপতি বানান": "Appoint Bhabhi as commander",
+	"সেনা পতাকা উত্তোলন করুন": "Raise the army flag",
+	"তীরন্দাজের কাছ থেকে উপদেশ নিন": "Get advice from the archer",
+	"উড়ন্ত তীর না তোলার আইন ঘোষণা করুন": "Declare the 'never pick up a flying arrow' law",
+	"মাছের চোখে তীর চালনা করুন": "Shoot arrows at the fish's eye",
+	"শত্রু রাজার প্রশ্নের উত্তর দিন": "Answer the enemy king's question",
+	"প্রাসাদ রক্ষা করুন": "Defend the palace",
+	"চূড়ান্ত হিসাব লিখুন": "Write the final audit",
+	"রাজকোষ গণনা করুন": "Count the royal treasury",
+	"রাজ্য উদ্ঘাটন করুন": "Inaugurate the kingdom",
+}
+
+
+func en(text: String) -> String:
+	return str(TRANS.get(text, text))
+
 var decree: int = 1
 var unlocked: int = 1
 var coins: int = 500
@@ -34,7 +78,7 @@ func decree_data(idx: int) -> Dictionary:
 	var i: int = clampi(idx, 1, DECREE_COUNT) - 1
 	var objs: Array = []
 	var add := func(t: String, target: String, n: int, text: String) -> void:
-		objs.append({"type": t, "target": target, "count": n, "progress": 0, "text": text})
+		objs.append({"type": t, "target": target, "count": n, "progress": 0, "text": en(text)})
 	match i:
 		0:
 			add.call("talk", "citizen", 2, "দুই নাগরিকের কাছে নতুন দেশের নাম শুনুন")
@@ -82,7 +126,7 @@ func decree_data(idx: int) -> Dictionary:
 			add.call("collect", "coin", 3, "রাজকোষ গণনা করুন")
 			add.call("guard", "palace", 1, "রাজ্য উদ্ঘাটন করুন")
 	return {
-		"index": i + 1, "name": NAMES_BN[i], "key": NAMES[i],
+		"index": i + 1, "name": NAMES_EN[i], "key": NAMES[i],
 		"objectives": objs,
 		"reward": 150 + i * 40,
 	}

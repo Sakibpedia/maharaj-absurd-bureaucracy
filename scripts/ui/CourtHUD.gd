@@ -55,12 +55,12 @@ func refresh() -> void:
 	if kingdom == null: return
 	var o: Dictionary = kingdom.current_objective()
 	var done: int = int(kingdom.progress.get(str(kingdom.obj_index), 0))
-	lbl_title.text = "মহারাজ: অ্যাবসার্ড ব্যুরোক্রেসি  •  ডিক্রি %d/15 — %s" % [
+	lbl_title.text = "Maharaj: Absurd Bureaucracy - Decree %d/15 - %s" % [
 		int(kingdom.data.get("index", 1)), str(kingdom.data.get("name", ""))]
-	lbl_obj.text = "লক্ষ্য %d/%d: %s  (%d/%d)" % [
+	lbl_obj.text = "Objective %d/%d: %s  (%d/%d)" % [
 		kingdom.obj_index + 1, kingdom.objectives.size(), str(o.get("text", "")),
 		done, int(o.get("count", 1))]
-	lbl_stats.text = "৳ %d  •  সুনাম %d  •  আইন %d  •  স্কোর %d  •  %s  |  WASD চলুন  E ইন্টারঅ্যাক্ট  Q ক্যামেরা" % [
+	lbl_stats.text = "Coins %d - Rep %d - Laws %d - Score %d - %s | WASD move  E interact  Q rotate" % [
 		Game.coins, Game.popularity, Game.laws.size(), kingdom.score, Game.rank()]
 
 
@@ -74,7 +74,7 @@ func notify(text: String) -> void:
 
 func show_summary(success: bool, score: int) -> void:
 	panel.visible = true
-	lbl_panel.text = ("ডিক্রি সফল!" if success else "ডিক্রি ব্যর্থ") + "\n\n"
-	lbl_panel.text += "স্কোর %d  •  মোট ৳%d\n" % [score, Game.coins]
-	lbl_panel.text += "পদমর্যাদা: %s\n\n" % Game.rank()
-	lbl_panel.text += "[N] পরবর্তী ডিক্রি   [R] আবার   [M] মেনু"
+	lbl_panel.text = ("Decree complete!" if success else "Decree failed") + "\n\n"
+	lbl_panel.text += "Score %d - Coins %d\n" % [score, Game.coins]
+	lbl_panel.text += "Rank: %s\n\n" % Game.rank()
+	lbl_panel.text += "[N] next decree   [R] retry   [M] menu"
